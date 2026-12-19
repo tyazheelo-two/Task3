@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Mvc;
+
 namespace task
 {
     public class Program
@@ -10,6 +12,10 @@ namespace task
             builder.Services.AddRazorPages();
             builder.Services.AddControllers();
 
+            builder.Services.Configure<ApiBehaviorOptions>(options =>
+            {
+                options.SuppressModelStateInvalidFilter = true;
+            });
 
             var app = builder.Build();
 

@@ -9,9 +9,9 @@ namespace task
     public class MathController : ControllerBase
     {
         [HttpGet("tyazheelo_gmail_com")]
-        public string LCM([FromQuery] string x, [FromQuery] string y)
+        public string LCM([FromQuery] BigInteger x, [FromQuery] BigInteger y)
         {
-            return (BigInteger.TryParse(x, out BigInteger x_new) && BigInteger.TryParse(y, out BigInteger y_new) && x_new> 0 && y_new > 0)? MathFunc.LCM(x_new, y_new).ToString() : "NaN";
+            return (ModelState.IsValid &&x > 0 && y > 0)? MathFunc.LCM(x, y).ToString() : "NaN";
         }   
     }
 }
