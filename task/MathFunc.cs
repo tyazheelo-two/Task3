@@ -4,18 +4,18 @@ namespace task
 {
     public static class MathFunc
     {
-        public static BigInteger LCM(long a, long b)
+        public static BigInteger LCM(BigInteger a, BigInteger b)
         {
             if (a == 0 || b == 0) return 0;
-            return ((BigInteger)a * b) / GCD(a, b);
+            return (a * b) / GCD(a, b);
         }
-        public static long GCD(long a, long b)
+        public static BigInteger GCD(BigInteger a, BigInteger b)
         {
-            a = Math.Abs(a);
-            b = Math.Abs(b);
+            a = BigInteger.Abs(a);
+            b = BigInteger.Abs(b);
             while (b != 0)
             {
-                long temp = b;
+                BigInteger temp = b;
                 b = a % b;
                 a = temp;
             }
