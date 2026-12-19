@@ -6,7 +6,9 @@ applications:
       root: task
     hooks:
       build: |
-        dotnet publish task.csproj -c Release -o $PLATFORM_OUTPUT_DIR
+        set -eu
+        dotnet publish task.csproj -c Release -o $PLATFORM_OUTPUT_DIR -p:UseRazorBuildServer=false -p:UseSharedCompilation=false
+        dotnet build-server shutdown
     web:
       commands:
-        start: dotnet $PLATFORM_OUTPUT_DIR/task.dll
+        start: dotnet task.dll
