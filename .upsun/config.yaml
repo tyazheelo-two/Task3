@@ -1,1 +1,12 @@
 
+applications:
+  app:
+    type: "dotnet:10.0"
+    source:
+      root: task
+    hooks:
+      build: |
+        dotnet publish task.csproj -c Release -o $PLATFORM_OUTPUT_DIR
+    web:
+      commands:
+        start: dotnet $PLATFORM_OUTPUT_DIR/task.dll
