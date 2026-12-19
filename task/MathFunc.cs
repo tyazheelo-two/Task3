@@ -7,7 +7,7 @@ namespace task
         public static BigInteger LCM(long a, long b)
         {
             if (a == 0 || b == 0) return 0;
-            return (BigInteger)(a * b) / GCD(a, b);
+            return ((BigInteger)a * b) / GCD(a, b);
         }
         public static long GCD(long a, long b)
         {
