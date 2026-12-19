@@ -10,6 +10,7 @@ namespace task
             builder.Services.AddRazorPages();
             builder.Services.AddControllers();
 
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -20,17 +21,15 @@ namespace task
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
-
             app.UseRouting();
 
             app.UseAuthorization();
 
-            app.MapStaticAssets();
-            app.MapRazorPages()
-               .WithStaticAssets();
+            app.MapControllers();
 
-            app.Run();
+            var port = Environment.GetEnvironmentVariable("PORT") ?? "5000";
+            app.Run($"http://127.0.0.1:{port}");
+
         }
     }
 }
