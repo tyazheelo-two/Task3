@@ -9,9 +9,9 @@ namespace task
     public class MathController : ControllerBase
     {
         [HttpGet("tyazheelo@gmail.com")]
-        public ContentResult LCM([FromQuery] long a, [FromQuery] long b)
+        public ContentResult LCM([FromQuery] long x, [FromQuery] long y)
         {
-            return Content((a <= 0 || b <= 0)? "NaN" : MathFunc.LCM(a, b).ToString(), "text/plain");
+            return Content((x <= 0 || y <= 0)? "NaN" : MathFunc.LCM(x, y).ToString(), "text/plain");
         }   
     }
 }
