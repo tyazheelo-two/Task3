@@ -11,7 +11,7 @@ namespace task
         [HttpGet("tyazheelo_gmail_com")]
         public string LCM([FromQuery] long x, [FromQuery] long y)
         {
-            return (x <= 0 || y <= 0)? "NaN" : MathFunc.LCM(x, y).ToString();
+            return (x > 0 && y > 0)? MathFunc.LCM(x, y).ToString() : "NaN";
         }   
     }
 }
