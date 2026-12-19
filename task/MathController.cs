@@ -5,7 +5,6 @@ using System.Numerics;
 
 namespace task
 {
-    [Route("api/[controller]")]
     [ApiController]
     public class MathController : ControllerBase
     {
